@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'impiccato</title>
+    <link rel="stylesheet" href="hangman.css">
+    <link rel="stylesheet" href="dark.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav id="navbar">
+        <h1>Il gioco dell'impiccato</h1>
+        <div class="theme-toggle">
+            <input type="checkbox" id="toggle-dark">
+            <label for="toggle-dark" class="toggle"></label>
+        </div>
+    </nav>
+
+    <div id="initialize-game">
+        <div id="choices">
+            <label class="option">
+                <input type="radio" name="options" value="choice" id="choiceWord" >
+                <span>Scegli la tua parola</span>
+            </label>
+            <input type="text" id="input" placeholder="Inserisci qui la tua parola" maxlength="20">
+
+            <label class="option">
+                <input type="radio" name="options" value="random" id="randomWord">
+                <span>Parola random</span>
+            </label>
+        </div>
+        <button id="btn-start">Inizia!</button>
+    </div>
+
+    <div id="game-area">
+        <div id="hangman">
+            <div class="gallows">
+                <div class="base"></div>
+                <div class="pole"></div>
+                <div class="top"></div>
+                <div class="rope"></div>
+            </div>
+
+            <div id="head" class="part"></div>
+            <div id="body" class="part"></div>
+            <div id="arm-left" class="part"></div>
+            <div id="arm-right" class="part"></div>
+            <div id="leg-left" class="part"></div>
+            <div id="leg-right" class="part"></div>
+        </div>
+        <div id="quiz"></div>
+        <div id="letters"></div>
+        <div id="lives"></div>
+        <div id="score"></div>
+    </div>
+     <div class="modal">
+                <div class="modal-content">
+                    <span id="close" > X </span>
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-text"></p>
+                </div>
+            </div>
+</body>
+</html>

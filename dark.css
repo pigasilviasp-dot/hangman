@@ -1,0 +1,89 @@
+body.dark {
+  background: linear-gradient(135deg, #1f1f1f, #121212);
+  color: #EEEEEE;
+}
+
+body.dark #navbar {
+  background-color: #111418;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+}
+
+body.dark #navbar h1 {
+  color: #EEEEEE;
+}
+
+body.dark .option {
+  background: #222831;
+  color: #EEEEEE;
+  border-color: #444;
+}
+
+body.dark .option:hover {
+  background-color: #393E46;
+}
+
+body.dark .option:has(input:checked) {
+  background-color: #00ADB5;
+  color: white;
+  border-color: #00ADB5;
+}
+
+body.dark #input {
+  background: #222831;
+  color: #EEEEEE;
+  border-color: #555;
+}
+
+body.dark #btn-start {
+  background-color: #00ADB5;
+}
+
+body.dark #btn-start:hover {
+  background-color: #019aa1;
+}
+
+body.dark .modal-content {
+  background: #222831;
+  color: #EEEEEE;
+}
+
+body.dark .modal-content h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #EEEEEE;
+}
+
+body.dark .box,
+body.dark .box-quiz {
+  background-color: #222831;
+  border-color: #555;
+  color: #EEEEEE;
+}
+
+body.dark .box-correct{
+  color: white;
+  border-color: #5cbf3a;
+  background-color: #7ED957;
+}
+
+body.dark .box-wrong {
+  background-color: #FF6B6B;
+  color: white;
+  border-color: #e85a5a;
+}
+
+
+body.dark #hangman .gallows .base,
+body.dark #hangman .gallows .pole,
+body.dark #hangman .gallows .top,
+body.dark #hangman .gallows .rope {
+  background: #EEEEEE;
+}
+
+body.dark #hangman .part {
+  background: #EEEEEE;
+}
+
+body.dark #head {
+  border-color: #EEEEEE;
+}

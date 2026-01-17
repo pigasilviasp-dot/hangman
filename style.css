@@ -1,0 +1,330 @@
+html,body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #f4f4f4, #eaeaea);
+}
+
+#navbar {
+  width: 100%;
+  background-color: #222831;
+  padding: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  position: sticky; 
+  top: 0;
+  z-index: 1000;
+}
+
+#navbar h1 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 2rem;
+  color: #EEEEEE;
+  letter-spacing: 1px;
+}
+
+.theme-toggle {
+  display: flex;
+  margin: 10px auto;
+  min-width: 60px;
+  margin-right: 50px;
+}
+
+.theme-toggle input {
+  display: none;
+}
+
+.toggle {
+  width: 55px;
+  height: 28px;
+  background: #ccc;
+  border-radius: 50px;
+  position: relative;
+  cursor: pointer;
+
+}
+
+.toggle::after {
+  content: "🌞";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+#toggle-dark:checked + .toggle {
+  background: #00ADB5;
+}
+
+#toggle-dark:checked + .toggle::after {
+  transform: translateX(27px);
+  content: "🌙";
+}
+
+
+#initialize-game {
+  height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;     
+  gap: 20px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#choices {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 10px 0 20px 0;
+  align-items: center;
+}
+
+.option {
+  cursor: pointer;
+  padding: 15px 30px;
+  width: 300px;
+  text-align: center;
+  border: 2px solid #555;
+  border-radius: 10px;
+  transition: 0.3s;
+  font-size: 18px;
+  background: white;
+}
+
+.option input {
+  display: none;
+}
+
+.option:hover{
+  background-color: #e0f7fa;
+  transform: translateY(-2px);
+}
+
+ .option:has(input:checked) {
+  background-color: #00ADB5;
+  color: white;
+  border-color: #00ADB5;
+  transform: scale(1.02);
+}
+
+#input{
+  display: none;
+  border: 1px solid black;
+  margin: 5px 10px;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
+#btn-start{
+  cursor: pointer;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00ADB5;
+  color: white;
+  font-size: 18px;
+  transition: 0.2s ease;
+}
+
+#btn-start:hover {
+  background-color: #019aa1;
+  transform: translateY(-2px);
+}
+
+
+.modal {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  min-width: 320px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #222831;
+}
+
+#close {
+  cursor: pointer;
+  float: right;
+  font-size: 12px;
+  border: 1px solid black;
+  padding: 2px;
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+#game-area{
+  display: none;
+  height: 100vh; 
+  text-align: center;
+}
+
+#quiz {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+#letters{
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+  gap: 0.3rem;
+}
+
+
+
+.box-quiz, .box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  font-size: 1.6rem;
+  border: 2px solid #ccc;
+  background-color: white;
+  transition: 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.box-correct {
+  background-color: #7ED957;
+  color: white;
+  border-color: #5cbf3a;
+}
+
+.box-wrong {
+  background-color: #FF6B6B;
+  color: white;
+  border-color: #e85a5a;
+}
+
+
+
+
+@media (max-width: 600px) {
+
+  body{
+  overflow-x: hidden;
+  }     
+
+  .navbar h1 {
+    font-size: 1.2rem;
+  }
+
+  .toggle {
+    margin-left: 12px;
+    width: 40px;   
+    height: 22px; 
+  }
+
+  .toggle::after {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    top: 2px;
+    left: 2px;
+  }
+
+  #toggle-dark:checked + .toggle::after {
+    transform: translateX(18px); 
+  }
+
+  .theme-toggle {
+    margin-right: 10px; 
+  }
+
+  #initialize-game {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  #choices {
+    width: 100%;
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .option {
+    width: 90%;
+    padding: 12px 15px;
+    font-size: 1rem;
+  }
+
+  #input {
+    width: 90%;
+    font-size: 1rem;
+  }
+
+  #letters {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 10px;
+  }
+
+  .box {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+
+  #quiz {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0 10px;
+  }
+
+  .box-quiz {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+}
+
+
+
+
+
+
